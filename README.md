@@ -25,7 +25,9 @@ Every hour, ArchUpdate installs repository updates with pacman and AUR updates w
 curl --silent https://raw.githubusercontent.com/Imdabossou/ArchUpdate/main/install.sh | bash
 ```
 
-This builds and installs the `archupdate` package, then turns on the hourly timer and the login notifier.
+Run it as your normal user (one that can use `sudo`), not as root. On a system that hasn't been updated for a while, run `sudo pacman -Syu` first. It installs `git` and `base-devel` if they're missing, builds and installs the `archupdate` package, then turns on the hourly timer and the login notifier.
+
+To update AUR packages too, install [yay](https://github.com/Jguer/yay). Without it, ArchUpdate still installs all repository updates and skips the AUR.
 
 ## Useful commands
 

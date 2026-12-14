@@ -1,31 +1,37 @@
 #! /bin/bash
 set -e
 
+buildDir="/tmp/archupdate"
+
 
 mainFunction () {
+	installBuildTools
 	enterArchupdateBuildDir
 	downloadArchupdatePackageComponents
 	makePackage
 	updatePackagesHere
-	removeCurrentDir
 }
 
 
 downloadArchupdatePackageComponents () {
 	local url="https://raw.githubusercontent.com/Imdabossou/ArchUpdate/main/package"
 
-	curl --silent "${url}/PKGBUILD" > PKGBUILD
-	curl --silent "${url}/recipes.sh" > recipes.sh
+	curl --silent --fail "${url}/PKGBUILD" > PKGBUILD
+	curl --silent --fail "${url}/recipes.sh" > recipes.sh
 }
 
 
 enterArchupdateBuildDir () {
-	local dir="/tmp/archupdate"
+	so sudo rm --recursive --force "${buildDir}"
+	so mkdir --parents "${buildDir}"
+	cd "${buildDir}"
+	trap 'removeBuildDir' EXIT
+}
 
-	so sudo rm --recursive --force "${dir}"
-	so mkdir --parents "${dir}"
-	cd "${dir}"
-	trap 'removeCurrentDir' INT TERM QUIT ERR
+
+installBuildTools () {
+	echo "Installing git and base-devel if needed..."
+	so sudo pacman --sync --needed --noconfirm git base-devel
 }
 
 
@@ -41,10 +47,9 @@ refreshDatabases () {
 }
 
 
-removeCurrentDir () {
-	local dir="${PWD}"
-	cd ".."
-	so sudo rm --recursive --force "${dir}"
+removeBuildDir () {
+	cd /
+	sudo rm --recursive --force "${buildDir}"
 }
 
 
@@ -71,6 +76,11 @@ updatePackagesHere () {
 	refreshDatabases
 }
 
+
+if [[ "${EUID}" -eq 0 ]]; then
+	echo "Run this as your normal user, not as root: makepkg refuses to build as root." >&2
+	exit 1
+fi
 
 sudo -v
 mainFunction

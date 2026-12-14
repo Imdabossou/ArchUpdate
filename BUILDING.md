@@ -10,7 +10,7 @@ makepkg --syncdeps --force
 sudo pacman -U ./archupdate-*.pkg.*
 ```
 
-`install.sh` does the same thing in a temporary folder, using the PKGBUILD from the `main` branch.
+`install.sh` installs `git` and `base-devel` if needed, then does the same thing in a temporary folder, using the PKGBUILD from the `main` branch.
 
 The PKGBUILD clones this repository and copies everything under `root/` into the package. `recipes.sh` enables the timer and the notifier on install and disables them on removal.
 
