@@ -12,7 +12,7 @@ Hourly automatic updates for Arch Linux: pacman, then AUR packages through yay. 
 ## Conventions
 
 - Branches: work on `development`; `main` only gets tested changes. Installed copies follow `main`.
-- Bump `pkgver` in `package/PKGBUILD` (`date +%s`) with every change that reaches `main`, or installed copies won't update.
+- Bump `pkgver` in `package/PKGBUILD` (`date +%s`) only when a change to `root/` or `package/` reaches `main`; otherwise installed copies won't get it. Changes to `install.sh`, docs or CI need no bump: `install.sh` is downloaded fresh from `main` each time and isn't part of the package.
 - Keep the PKGBUILD source as `${pkgname}::git+${url}`. The repository name (ArchUpdate) differs from the package name (archupdate).
 - Never add automatic removal of orphaned packages. It was removed on purpose: the upstream version used `eval` in a way that could run package names as root commands.
 - The `archupdate` account may only run `pacman` through sudo. Don't widen the sudoers rule.

@@ -25,7 +25,7 @@ bash -n package/PKGBUILD
 
 ## Releasing
 
-Installed copies update themselves when `pkgver` in `package/PKGBUILD` on `main` is newer than theirs. Set it to the current time with `date +%s` whenever you push a change to `main`.
+Installed copies update themselves when `pkgver` in `package/PKGBUILD` on `main` is newer than theirs. Set it to the current time with `date +%s` whenever a change to `root/` or `package/` reaches `main`. Changes to `install.sh`, the docs or CI don't need a new `pkgver`: they aren't part of the package, and `install.sh` is downloaded from `main` each time it runs.
 
 ## How it works
 
