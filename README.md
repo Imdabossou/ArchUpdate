@@ -11,7 +11,7 @@ Every hour, ArchUpdate installs repository updates with pacman and AUR updates w
 - **Shows when it's working**: a desktop notification (KDE Plasma, GNOME and others) lists what's being updated and the current step, then what was installed and whether a restart is worth doing
 - **Blocks shutdown and sleep while installing**, so you can't switch off halfway through an update
 - **Tells you if something fails**, straight away and again at your next login
-- **Keeps the cache tidy**: the last two versions of each package, none of uninstalled ones
+- **Keeps the cache tidy**: the last two versions of each package, AUR ones included, and none of uninstalled ones
 - **Keeps keyrings fresh** so signature checks keep working
 - **Never removes packages** on its own. You decide what to uninstall
 - **Updates itself** when a new version is released

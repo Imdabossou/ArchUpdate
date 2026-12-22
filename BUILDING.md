@@ -36,7 +36,7 @@ Every hour, `archupdate.timer` starts `archupdate.service`, which runs `/usr/bin
 3. Refreshes the keyrings.
 4. Installs repository updates (`pacman -Syu`).
 5. Updates AUR packages with yay, if it's installed.
-6. Prunes the package cache with `paccache`.
+6. Prunes the package cache with `paccache`, then the AUR build cache in `/var/lib/archupdate/.cache/yay` as the `archupdate` account.
 
 `archupdate-notifier` is a user service that shows a desktop notification at login if the last run failed.
 

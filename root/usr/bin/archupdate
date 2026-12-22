@@ -14,6 +14,7 @@ LANG="C.utf8"
 databaseLock="/var/lib/pacman/db.lck"
 keyringsLock="/var/lib/pacman/keys.lck"
 aurUser="archupdate"
+aurCache="/var/lib/archupdate/.cache/yay"
 declare -A notificationIds=()
 updateStarted=false
 updateFinished=false
@@ -35,6 +36,7 @@ mainFunction () {
 		updateSystem
 		updateAur
 		waitFor pruneOldPackages
+		waitFor pruneOldAurPackages
 
 		finishUpdateSession
 	fi
@@ -403,6 +405,28 @@ packageVersion () {
 
 	packageInfo "${operation}" "${package}" "Version" |
 	cut --delimiter='-' --fields=1
+}
+
+
+# yay keeps every package it has ever built. Runs as the build account, not root,
+# because that account owns the folders. Names are quoted and never go through "so".
+# The updates are already installed here, so a problem is logged, not fatal.
+pruneOldAurPackages () {
+	local dir
+
+	for dir in "${aurCache}"/*/; do
+		if [[ -d "${dir}" ]]; then
+			pruneAurFolder "${dir}" || echo "Couldn't clean up ${dir}" >&2
+		fi
+	done
+}
+
+
+pruneAurFolder () {
+	local paccache=(sudo -H -u "${aurUser}" paccache --remove --cachedir "${1}")
+
+	"${paccache[@]}" --uninstalled --keep 0 > /dev/null &&
+	"${paccache[@]}" --keep 2 > /dev/null
 }
 
 
