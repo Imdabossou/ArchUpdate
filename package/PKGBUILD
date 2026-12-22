@@ -8,7 +8,7 @@ url="https://github.com/Imdabossou/ArchUpdate"
 license=("GPL2")
 
 # set pkgver with: date +%s
-pkgver=1797248124
+pkgver=1797900029
 pkgrel=1
 arch=("any")
 
